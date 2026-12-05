@@ -1,7 +1,7 @@
 # NamingSignal open source: agent brief
 
 The open-source clients of NamingSignal, an evidence-first product-naming service: `@namingsignal/mcp` (a stdio MCP server with five read-only naming tools backed by the hosted API) and `@namingsignal/cli` (keyless local RDAP and namespace checks, briefs, deterministic generation and decision records, plus hosted research). Both share the deterministic naming core.
-Status: both packages are 0.2.0 on npm (published 2026-07-14); the MCP server is `com.namingsignal/naming-signal`. MIT licensed. TypeScript, Node 20 or newer, npm workspaces. The hosted orchestration (model-led generation, ranking, finalist research, accounts, metering) runs at https://namingsignal.com and is not in this repository.
+Status: both packages are 0.2.0 on npm (published 2026-07-14); the MCP server is `com.namingsignal/naming-signal`. MIT licensed. TypeScript, Node 22.20+ or 24.5+ (the first releases that bundle OpenSSL 3.5), npm workspaces. The hosted orchestration (model-led generation, ranking, finalist research, accounts, metering) runs at https://namingsignal.com and is not in this repository.
 
 ## Hard rules
 

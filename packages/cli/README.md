@@ -10,7 +10,7 @@ npm install -g @namingsignal/cli
 npx -y @namingsignal/cli help
 ```
 
-Requires Node 20 or newer.
+Requires Node 22.20 or newer on the 22 line, or Node 24.5 or newer. These are the first releases that bundle OpenSSL 3.5.
 
 ## Keyless local commands
 

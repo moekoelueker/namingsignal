@@ -17,6 +17,7 @@ import {
   type ProjectBrief,
   type RiskSignal,
 } from "./core/index";
+import { resolveApiBase } from "./api-url";
 
 type FlagValue = string | boolean;
 
@@ -523,7 +524,12 @@ async function commandGenerate(flags: Record<string, FlagValue>) {
 }
 
 async function apiRequest(path: string, init?: RequestInit, flags: Record<string, FlagValue> = {}) {
-  const base = flagString(flags, "api", process.env.NAMING_SIGNAL_API_URL?.trim() || process.env.NAME_LEDGER_API_URL?.trim() || DEFAULT_API_URL).replace(/\/$/, "");
+  let base: string;
+  try {
+    base = resolveApiBase(flagString(flags, "api", process.env.NAMING_SIGNAL_API_URL?.trim() || process.env.NAME_LEDGER_API_URL?.trim() || DEFAULT_API_URL));
+  } catch (error) {
+    throw usageError(error instanceof Error ? error.message : String(error));
+  }
   const apiKey = process.env.NAMING_SIGNAL_API_KEY?.trim();
   const headers = new Headers(init?.headers);
   if (apiKey) headers.set("Authorization", `Bearer ${apiKey}`);

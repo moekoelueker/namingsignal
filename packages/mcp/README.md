@@ -54,7 +54,7 @@ Large sprints (150 to 200 names across several TLDs) can take minutes in one syn
 | Variable | Required | Meaning |
 | --- | --- | --- |
 | `NAMING_SIGNAL_API_KEY` | Yes, for hosted tool calls | User API key created at https://namingsignal.com/developers/keys. Sent as the Authorization Bearer header, never logged. |
-| `NAMING_SIGNAL_API_URL` | No | API origin. Defaults to `https://namingsignal.com`; set `http://localhost:3000` when running the API locally. |
+| `NAMING_SIGNAL_API_URL` | No | API origin. Defaults to `https://namingsignal.com`; set `http://localhost:3000` when running the API locally. Plain `http://` is refused for any host other than `localhost`, `127.0.0.1` or `[::1]`. |
 
 ## The five tools
 

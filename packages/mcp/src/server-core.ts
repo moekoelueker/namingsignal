@@ -2,6 +2,7 @@ import { createHash, randomUUID } from "node:crypto";
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { z } from "zod/v4";
 import { AGENT_WORKFLOW_SUMMARY } from "./agent-guidance";
+import { resolveApiBase } from "./api-url";
 import {
   bestQualifyingDomain,
   chunkItems,
@@ -139,7 +140,8 @@ function normalizeTlds(values: string[]) {
  * stay identical across transports.
  */
 export function createNamingSignalMcpServer(options: NamingSignalMcpServerOptions = {}): McpServer {
-  const apiBase = (options.baseUrl?.trim() || DEFAULT_API_URL).replace(/\/+$/, "");
+  // Throws before any request if the origin would carry the key over plain http.
+  const apiBase = resolveApiBase(options.baseUrl?.trim() || DEFAULT_API_URL);
   const apiKey = options.apiKey?.trim() || undefined;
   const fetchImpl = options.fetchImpl ?? fetch;
   // One salt per server: an immediate retry of the same logical tool call

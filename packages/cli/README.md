@@ -44,7 +44,7 @@ namingsignal research offhook quitcore nicless --brief naming-brief.json
 namingsignal health
 ```
 
-`--api <url>` or `NAMING_SIGNAL_API_URL` overrides the API origin (for example `http://localhost:3000` for a local development server).
+`--api <url>` or `NAMING_SIGNAL_API_URL` overrides the API origin (for example `http://localhost:3000` for a local development server). Plain `http://` is refused for any host other than `localhost`, `127.0.0.1` or `[::1]`, so the API key is never sent unencrypted.
 
 ## JSON mode
 

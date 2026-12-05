@@ -18,6 +18,7 @@
   ],
   "scripts": {
     "build": "npm run build --workspaces",
+    "test": "npm run build && npm run test --workspaces",
     "pack:all": "npm pack --workspaces"
   }
 }

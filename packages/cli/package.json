@@ -28,10 +28,11 @@
     "LICENSE"
   ],
   "engines": {
-    "node": ">=20"
+    "node": "^22.20.0 || >=24.5.0"
   },
   "scripts": {
     "build": "tsc -p tsconfig.json",
+    "test": "node --test test/api-url.test.cjs",
     "prepack": "npm run build"
   },
   "devDependencies": {

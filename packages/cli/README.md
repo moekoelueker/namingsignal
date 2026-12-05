@@ -10,7 +10,7 @@ npm install -g @namingsignal/cli
 npx -y @namingsignal/cli help
 ```
 
-Requires Node 20 or newer.
+Requires Node 22.20 or newer on the 22 line, or Node 24.5 or newer. These are the first releases that bundle OpenSSL 3.5.
 
 ## Keyless local commands
 
@@ -44,7 +44,7 @@ namingsignal research offhook quitcore nicless --brief naming-brief.json
 namingsignal health
 ```
 
-`--api <url>` or `NAMING_SIGNAL_API_URL` overrides the API origin (for example `http://localhost:3000` for a local development server).
+`--api <url>` or `NAMING_SIGNAL_API_URL` overrides the API origin (for example `http://localhost:3000` for a local development server). Plain `http://` is refused for any host other than `localhost`, `127.0.0.1` or `[::1]`, so the API key is never sent unencrypted.
 
 ## JSON mode
 

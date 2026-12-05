@@ -11,13 +11,14 @@
   },
   "bugs": "https://github.com/moekoelueker/namingsignal/issues",
   "engines": {
-    "node": ">=20"
+    "node": "^22.20.0 || >=24.5.0"
   },
   "workspaces": [
     "packages/*"
   ],
   "scripts": {
     "build": "npm run build --workspaces",
+    "test": "npm run build && npm run test --workspaces",
     "pack:all": "npm pack --workspaces"
   }
 }
